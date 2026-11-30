@@ -848,147 +848,10 @@
           </div>
 
           <div
-            id="s1"
-            class="lesson-pane"
-            style="
-              position: absolute;
-              left: 286px;
-              top: 61px;
-              width: calc(686px + var(--d) + var(--xl, 0px));
-              height: calc(783px + var(--y));
-              overflow: auto;
-              padding: 0 14px 24px;
-            "
-          >
-            <h1 class="lesson-h1">The shell</h1>
-            <p class="lesson-p">
-              The <b>shell</b> reads your commands and runs them. On Ubuntu it’s
-              called <b>bash</b>. When you land in a shell, it greets you with a
-              prompt:
-            </p>
-            <div class="code-card">
-              <div class="code-card-header">
-                <span class="code-card-label">BASH</span>
-                <div class="code-card-actions">
-                  <button
-                    type="button"
-                    class="code-card-btn copy-btn"
-                    data-copy="root@abc123:~#"
-                    title="Copy"
-                    aria-label="Copy"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2.5"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  </button>
-                </div>
-              </div>
-              <pre class="code-card-body"><code>root@abc123:~#</code></pre>
-            </div>
-            <p class="lesson-p">
-              Read it left to right: <code class="code-pill">root</code> your
-              user &middot; <code class="code-pill">abc123</code> the machine
-              name &middot; <code class="code-pill">~</code> your current folder
-              (shorthand for home) &middot; <code class="code-pill">#</code> the
-              prompt symbol ( <code class="code-pill">#</code> for root,
-              <code class="code-pill">$</code> for a regular user).
-            </p>
-            <h2 class="lesson-h2">Safe read-only commands</h2>
-            <p class="lesson-p">
-              These print information. Nothing to break, so try each one now.
-            </p>
-            <div class="code-card">
-              <div class="code-card-header">
-                <span class="code-card-label">BASH</span>
-                <div class="code-card-actions">
-                  <button
-                    type="button"
-                    class="code-card-btn copy-btn"
-                    data-copy="whoami&#10;hostname&#10;date&#10;uname -a&#10;echo hello"
-                    title="Copy"
-                    aria-label="Copy"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2.5"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="code-card-btn run-btn"
-                    data-cmd="whoami&#10;hostname&#10;date&#10;uname -a&#10;echo hello"
-                    title="Run in terminal"
-                    aria-label="Run in terminal"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.5"></rect><line x1="12" y1="3" x2="12" y2="21"></line><polygon points="14.5 8.5 19 12 14.5 15.5" fill="currentColor"></polygon></svg>
-                  </button>
-                </div>
-              </div>
-              <pre class="code-card-body"><code><span class="c-cmd">whoami</span>      <span class="c-comment"># which user are you?</span>
-<span class="c-cmd">hostname</span>    <span class="c-comment"># what's this machine called?</span>
-<span class="c-cmd">date</span>        <span class="c-comment"># what time does it think it is?</span>
-<span class="c-cmd">uname -a</span>    <span class="c-comment"># kernel and architecture details</span>
-<span class="c-cmd">echo hello</span>  <span class="c-comment"># print &quot;hello&quot; back at you</span></code></pre>
-            </div>
-            <h2 class="lesson-h2">Flags change what a command does</h2>
-            <p class="lesson-p">
-              Most commands accept <b>flags</b> (also called options): single
-              letters prefixed with <code class="code-pill">-</code> that change
-              what gets printed.
-            </p>
-            <div class="code-card">
-              <div class="code-card-header">
-                <span class="code-card-label">BASH</span>
-                <div class="code-card-actions">
-                  <button
-                    type="button"
-                    class="code-card-btn copy-btn"
-                    data-copy="uname&#10;uname -s&#10;uname -a"
-                    title="Copy"
-                    aria-label="Copy"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2.5"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="code-card-btn run-btn"
-                    data-cmd="uname&#10;uname -s&#10;uname -a"
-                    title="Run in terminal"
-                    aria-label="Run in terminal"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.5"></rect><line x1="12" y1="3" x2="12" y2="21"></line><polygon points="14.5 8.5 19 12 14.5 15.5" fill="currentColor"></polygon></svg>
-                  </button>
-                </div>
-              </div>
-              <pre class="code-card-body"><code><span class="c-cmd">uname</span>       <span class="c-comment"># kernel name only (short)</span>
-<span class="c-cmd">uname -s</span>    <span class="c-comment"># same as above, explicit form</span>
-<span class="c-cmd">uname -a</span>    <span class="c-comment"># everything: kernel, host, version, arch</span></code></pre>
-            </div>
-            <p class="lesson-p">
-              You’ll meet flags on almost every command. When you don’t know
-              which one to use, <code class="code-pill">--help</code> after any
-              command usually prints the list.
-            </p>
-            <h2 class="lesson-h2">Keyboard shortcuts</h2>
-            <p class="lesson-p">Three keystrokes worth learning right now.</p>
-            <div class="kbd-list">
-              <div class="kbd-row">
-                <div class="kbd-keys"><kbd>Ctrl</kbd> <kbd>C</kbd></div>
-                <span class="kbd-desc">cancel whatever the shell is running</span>
-              </div>
-              <div class="kbd-row">
-                <div class="kbd-keys"><kbd>Ctrl</kbd> <kbd>L</kbd></div>
-                <span class="kbd-desc">wipe the screen (or type <code class="code-pill">clear</code>)</span>
-              </div>
-              <div class="kbd-row">
-                <div class="kbd-keys"><kbd>&uarr;</kbd></div>
-                <span class="kbd-desc">bring back your previous command. Keep pressing to walk further back through history.</span>
-              </div>
-            </div>
-            <p class="lesson-p lesson-bold-footer">
-              Nobody retypes long commands. Everyone reaches for Up arrow.
-            </p>
-          </div>
-          <div
             id="sx"
             class="lesson-pane"
             style="
-              display: none;
+              display: block;
               position: absolute;
               left: 286px;
               top: 61px;
@@ -1179,23 +1042,6 @@
         <!-- TERMINAL -->
         <div id="tz">
           <div id="mtb">
-            <button id="mtback" type="button" aria-label="Back to lesson">
-              <svg
-                width="14"
-                height="12"
-                viewBox="0 0 18 16"
-                aria-hidden="true"
-              >
-                <path
-                  d="M17 8H2M8 2L2 8l6 6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
             <span id="mttt">Terminal</span>
             <button id="mstop" type="button" aria-label="Stop lab">
               <i class="sq" aria-hidden="true"></i><span class="mstl">Stop Lab</span
@@ -1867,5 +1713,5 @@
         </div>
       </div>
     </div>
-    <script src="JS/lab.js"></script></body>
+    <script src="JS/lab.js"></script><script src="JS/lab-demo-driver.js"></script></body>
 </html>

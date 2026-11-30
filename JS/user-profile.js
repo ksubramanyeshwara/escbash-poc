@@ -65,7 +65,8 @@
       editSection: 'sec-basic',
       isClickScrolling: false,
       activityFilter: 'All',
-      monthIdx: 0,
+      yearIdx: 1,
+      years: [2025, 2026],
       draft: null,
       // Page filters & searches
       courseFilter: 'All',
@@ -972,9 +973,9 @@
     function toggleVis(key) { state.visibility[key] = !state.visibility[key]; render(); }
     function setActivityFilter(f) { state.activityFilter = f; render(); }
     function changeMonth(delta) {
-      const next = state.monthIdx + delta;
-      if (next >= 0 && next < state.profile.months.length) {
-        state.monthIdx = next;
+      const nextY = state.yearIdx + delta;
+      if (nextY >= 0 && nextY < state.years.length) {
+        state.yearIdx = nextY;
         render();
       }
     }
@@ -1017,11 +1018,11 @@
               ${p.socials.twitter ? `<a class="social-btn" href="https://x.com/${encodeURIComponent(p.socials.twitter)}" target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>` : ''}
               ${(p.socials.peerlist || p.socials.github) ? `<a class="social-btn" href="https://peerlist.io/${encodeURIComponent(p.socials.peerlist || p.socials.github)}" target="_blank" rel="noopener noreferrer" title="Peerlist" aria-label="Peerlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4h6.5a4.5 4.5 0 0 1 0 9H7"/></svg></a>` : ''}
               ${p.socials.website ? `<a class="social-btn" href="${escapeHtml(/^https?:\/\//i.test(p.socials.website) ? p.socials.website : 'https://' + p.socials.website)}" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Website"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>` : ''}
+              <button type="button" class="social-btn" title="Share profile" aria-label="Share profile" onclick="showToast('escbash.com/${escapeHtml(p.slug)} copied!')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
             </div>
 
             <div class="hero-actions">
               ${isPublic ? `
-                <button class="btn btn-secondary" onclick="showToast('escbash.com/${escapeHtml(p.slug)} copied!')">Share profile</button>
                 ${p.openTo && p.openTo.length ? `<button class="btn btn-primary" onclick="showToast('Contact request sent to ${escapeHtml(p.name)}')">Contact for ${escapeHtml(p.openTo[0].replace(/^open\s+to\s+/i, '').toLowerCase())}</button>` : ''}
               ` : `
                 <button class="btn btn-primary" onclick="openEditPage('sec-basic')">Edit profile</button>
@@ -1264,26 +1265,110 @@
       `;
     }
 
-    function renderActivity() {
-      const m = state.profile.months[state.monthIdx];
-      const st = m.stats[state.activityFilter];
-      const filters = ['All', 'Modules', 'Projects', 'Incidents'];
-      const mult = state.activityFilter === 'All' ? 1 : 0.65;
+    function getYearActivityData(year, filter) {
+      const mult = filter === 'All' ? 1 : filter === 'Modules' ? 0.65 : filter === 'Incidents' ? 0.45 : 0.35;
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const oct2026 = state.profile.months[0] ? state.profile.months[0].levels : [];
+      const nov2026 = state.profile.months[1] ? state.profile.months[1].levels : [];
+      const start = new Date(year, 0, 1);
+      const end = new Date(year, 11, 31);
+      const startOffset = start.getDay();
+      const totalDays = Math.round((end - start) / 86400000) + 1;
+      const weeks = [];
+      const monthColStarts = {};
 
-      const blanks = Array.from({ length: m.startOffset }).map(() => `<div class="cal-cell cal-empty"></div>`).join('');
-      const days = m.levels.map((lvl, idx) => {
-        const adj = Math.min(4, Math.round(lvl * mult));
-        return `<div class="cal-cell ${adj > 0 ? 'lvl-' + adj : ''}" title="${m.name} ${idx + 1}">${idx + 1}</div>`;
+      for (let i = 0; i < Math.ceil((startOffset + totalDays) / 7); i++) {
+        weeks.push(new Array(7).fill(null));
+      }
+
+      let activeDays = 0;
+      let totalContrib = 0;
+      let bestStreak = 0;
+      let curRun = 0;
+
+      for (let d = 0; d < totalDays; d++) {
+        const dt = new Date(year, 0, 1 + d);
+        const mIdx = dt.getMonth();
+        const dayNum = dt.getDate();
+        const slot = startOffset + d;
+        const col = Math.floor(slot / 7);
+        const row = slot % 7;
+        if (dayNum === 1 && monthColStarts[mIdx] === undefined) monthColStarts[mIdx] = col;
+
+        let baseLvl = 0;
+        if (year === 2026 && mIdx === 9 && oct2026[dayNum - 1] !== undefined) {
+          baseLvl = oct2026[dayNum - 1];
+        } else if (year === 2026 && mIdx === 10 && nov2026[dayNum - 1] !== undefined) {
+          baseLvl = nov2026[dayNum - 1];
+        } else if (year === 2026 && (mIdx > 10 || (mIdx === 10 && dayNum > 13))) {
+          baseLvl = 0;
+        } else {
+          const seed = (year * 31 + (mIdx + 1) * 17 + dayNum * 13 + (row + 1) * 7) % 19;
+          baseLvl = seed < 7 ? 0 : seed < 11 ? 1 : seed < 15 ? 2 : seed < 18 ? 3 : 4;
+        }
+
+        const adj = baseLvl === 0 ? 0 : Math.max(1, Math.min(4, Math.round(baseLvl * mult)));
+        if (adj > 0) {
+          activeDays++;
+          totalContrib += adj * (filter === 'All' ? 2 : 1);
+          curRun++;
+          if (curRun > bestStreak) bestStreak = curRun;
+        } else {
+          curRun = 0;
+        }
+
+        weeks[col][row] = {
+          lvl: adj,
+          label: `${monthNames[mIdx]} ${dayNum}, ${year}`
+        };
+      }
+
+      const currentStreak = year === 2026 ? (state.profile.months[1]?.stats[filter]?.current || '12 days') : '0 days';
+      return {
+        year,
+        weeks,
+        monthNames,
+        monthColStarts,
+        stats: {
+          contrib: totalContrib,
+          active: `${activeDays} of ${totalDays}`,
+          best: `${bestStreak} days`,
+          current: currentStreak
+        }
+      };
+    }
+
+    function renderActivity() {
+      const filters = ['All', 'Modules', 'Projects', 'Incidents'];
+      const year = state.years[state.yearIdx];
+      const yData = getYearActivityData(year, state.activityFilter);
+      const periodLabel = String(year);
+      const periodPrevDisabled = state.yearIdx <= 0;
+      const periodNextDisabled = state.yearIdx >= state.years.length - 1;
+      const st = yData.stats;
+
+      const monthHeaders = yData.weeks.map((_, colIdx) => {
+        const foundM = Object.keys(yData.monthColStarts).find(k => yData.monthColStarts[k] === colIdx);
+        return `<span>${foundM !== undefined ? yData.monthNames[foundM] : ''}</span>`;
       }).join('');
+
+      const weekCols = yData.weeks.map(col => `
+        <div class="year-week-col">
+          ${col.map(cell => cell
+            ? `<div class="year-cell ${cell.lvl > 0 ? 'lvl-' + cell.lvl : ''}" title="${cell.label}"></div>`
+            : `<div class="year-cell cal-empty"></div>`
+          ).join('')}
+        </div>
+      `).join('');
 
       return `
         <section class="card section-card">
           <div class="section-head">
             <h2 class="section-title">Activity</h2>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button class="icon-btn" style="width:28px;height:28px;" onclick="changeMonth(-1)">‹</button>
-              <span style="font-size:0.84rem; font-weight:600; min-width:110px; text-align:center;">${m.name}</span>
-              <button class="icon-btn" style="width:28px;height:28px;" onclick="changeMonth(1)">›</button>
+            <div class="act-period-nav">
+              <button class="icon-btn" style="width:28px;height:28px;${periodPrevDisabled ? 'opacity:0.45;cursor:default;' : ''}" ${periodPrevDisabled ? 'disabled' : ''} onclick="changeMonth(-1)">‹</button>
+              <span style="font-size:0.84rem; font-weight:600; min-width:48px; text-align:center;">${periodLabel}</span>
+              <button class="icon-btn" style="width:28px;height:28px;${periodNextDisabled ? 'opacity:0.45;cursor:default;' : ''}" ${periodNextDisabled ? 'disabled' : ''} onclick="changeMonth(1)">›</button>
             </div>
           </div>
 
@@ -1293,8 +1378,19 @@
 
           <div class="activity-body">
             <div>
-              <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-              <div class="cal-grid">${blanks}${days}</div>
+              <div class="year-heatmap-wrap">
+                <div class="year-heatmap-inner">
+                  <div class="year-months-row" style="grid-template-columns: 28px repeat(${yData.weeks.length}, 1fr);">
+                    <span></span>${monthHeaders}
+                  </div>
+                  <div class="year-grid-row" style="grid-template-columns: 28px repeat(${yData.weeks.length}, 1fr);">
+                    <div class="year-weekdays-col">
+                      <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+                    </div>
+                    ${weekCols}
+                  </div>
+                </div>
+              </div>
               <div class="cal-legend">
                 <span>Less</span>
                 <span class="legend-sq" style="background:var(--cal-0)"></span>
@@ -1307,9 +1403,9 @@
             </div>
 
             <div class="act-stats-grid">
-              <div><div class="act-num">${st.contrib}</div><div class="act-lbl">Contributions · ${m.name.slice(0,3)}</div></div>
-              <div><div class="act-num">${st.active}</div><div class="act-lbl">Active days · ${m.name.slice(0,3)}</div></div>
-              <div><div class="act-num">${st.best}</div><div class="act-lbl">Best streak · ${m.name.slice(0,3)}</div></div>
+              <div><div class="act-num">${st.contrib}</div><div class="act-lbl">Contributions · ${periodLabel}</div></div>
+              <div><div class="act-num">${st.active}</div><div class="act-lbl">Active days · ${periodLabel}</div></div>
+              <div><div class="act-num">${st.best}</div><div class="act-lbl">Best streak · ${periodLabel}</div></div>
               <div><div class="act-num">${st.current}</div><div class="act-lbl">Current streak</div></div>
             </div>
           </div>

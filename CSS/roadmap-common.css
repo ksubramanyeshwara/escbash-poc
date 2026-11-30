@@ -1,3 +1,5 @@
+@import url("./nav-icons.css");
+
 @view-transition {
         navigation: auto;
       }

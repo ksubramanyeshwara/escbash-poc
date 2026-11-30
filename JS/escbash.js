@@ -618,25 +618,22 @@
   };
 
   EscbashApp.prototype.activateHeroClipDOM = function (idx) {
-    var clips = this.getHeroClips();
     this._activeHeroClip = idx;
-    document.querySelectorAll('[data-hero-clip]').forEach(function (el) {
-      var isAct = parseInt(el.getAttribute('data-hero-clip'), 10) === idx;
-      el.classList.toggle('is-active', isAct);
-    });
-    clips.forEach(function (c) {
-      [document.getElementById(c.darkId), document.getElementById(c.lightId)].forEach(function (v) {
-        if (!v) return;
-        try { v.pause(); } catch (e) {}
-        try { v.currentTime = 0; } catch (e) {}
-      });
-    });
+    this.postHeroDemo({ type: 'escbash-demo-theme', theme: this.isHeroDark() ? 'dark' : 'light' });
+  };
+
+  EscbashApp.prototype.postHeroDemo = function (payload) {
+    var frame = document.getElementById('labDemoFrame');
+    if (frame && frame.contentWindow) {
+      try { frame.contentWindow.postMessage(payload, '*'); } catch (e) {}
+    }
   };
 
   EscbashApp.prototype.revealActiveHeroVideo = function () {
     var splashEl = document.getElementById('heroSplash');
     this._heroSplashing = false;
     this.syncHeroVideos(false);
+    this.postHeroDemo({ type: 'escbash-demo-play', clip: this._activeHeroClip || 0 });
     if (splashEl) {
       splashEl.classList.add('leaving');
       splashEl.classList.remove('show');
@@ -683,45 +680,8 @@
     }
   };
 
-  EscbashApp.prototype.syncHeroVideos = function (themeChanged) {
-    var clips = this.getHeroClips();
-    var activeIdx = this._activeHeroClip || 0;
-    var isDark = this.isHeroDark();
-
-    clips.forEach(function (c, i) {
-      if (i === activeIdx) return;
-      [document.getElementById(c.darkId), document.getElementById(c.lightId)].forEach(function (v) {
-        if (v && !v.paused) {
-          try { v.pause(); } catch (e) {}
-        }
-      });
-    });
-
-    var cur = clips[activeIdx];
-    var vidDark = document.getElementById(cur.darkId);
-    var vidLight = document.getElementById(cur.lightId);
-    if (!vidDark || !vidLight) return;
-    vidDark.muted = true;
-    vidLight.muted = true;
-    var activeVid = isDark ? vidDark : vidLight;
-    var inactiveVid = isDark ? vidLight : vidDark;
-
-    if (themeChanged && inactiveVid && inactiveVid.currentTime && !isNaN(inactiveVid.currentTime) && inactiveVid.currentTime > 0) {
-      try { activeVid.currentTime = inactiveVid.currentTime; } catch (e) {}
-    }
-    if (inactiveVid && !inactiveVid.paused) {
-      try { inactiveVid.pause(); } catch (e) {}
-    }
-
-    if (this._heroVisible && !this._heroSplashing) {
-      if (activeVid && activeVid.paused) {
-        activeVid.play().catch(function () {});
-      }
-    } else {
-      if (activeVid && !activeVid.paused) {
-        activeVid.pause();
-      }
-    }
+  EscbashApp.prototype.syncHeroVideos = function () {
+    this.postHeroDemo({ type: 'escbash-demo-theme', theme: this.isHeroDark() ? 'dark' : 'light' });
   };
 
   EscbashApp.prototype.setHeroVisible = function (visible) {
@@ -755,22 +715,35 @@
 
     setTimeout(function () {
       var clips = self.getHeroClips();
+      var frame = document.getElementById('labDemoFrame');
+      var container = document.getElementById('labScreenContainer');
+      var syncFrameScale = function () {
+        if (!frame || !container) return;
+        var w = container.clientWidth || 1280;
+        frame.style.transform = 'scale(' + (w / 1280) + ')';
+      };
+      syncFrameScale();
+      if (container && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncFrameScale).observe(container);
+      }
+      window.addEventListener('resize', syncFrameScale);
 
-      clips.forEach(function (c, idx) {
-        [document.getElementById(c.darkId), document.getElementById(c.lightId)].forEach(function (v) {
-          if (!v) return;
-          /* React rendered these as muted properties; outerHTML capture drops the
-             attribute, so restore it before the first play() call. */
-          v.muted = true;
-          v.defaultMuted = true;
-          v.addEventListener('ended', function () {
-            if ((self._activeHeroClip || 0) !== idx || self._heroSplashing) return;
-            var isDark = self.isHeroDark();
-            var expectedId = isDark ? c.darkId : c.lightId;
-            if (v.id !== expectedId) return;
-            self.transitionToHeroClip((idx + 1) % clips.length, true);
-          });
+      if (frame) {
+        frame.addEventListener('load', function () {
+          syncFrameScale();
+          self.syncHeroVideos();
+          if (!self._heroSplashing) {
+            self.postHeroDemo({ type: 'escbash-demo-play', clip: self._activeHeroClip || 0 });
+          }
         });
+      }
+
+      window.addEventListener('message', function (ev) {
+        var d = ev.data;
+        if (!d || d.type !== 'escbash-demo-ended') return;
+        var idx = Number(d.clip) || 0;
+        if ((self._activeHeroClip || 0) !== idx || self._heroSplashing) return;
+        self.transitionToHeroClip((idx + 1) % clips.length, true);
       });
 
       self._themeObserver = new MutationObserver(function () {
@@ -1073,6 +1046,7 @@
           const accBtn = document.createElement("button");
           accBtn.type = "button";
           accBtn.className = "mob-acc-btn";
+          if (item.id) accBtn.setAttribute("data-nav-id", item.id);
           accBtn.setAttribute("aria-expanded", "false");
           accBtn.innerHTML =
             '<span></span><svg class="mob-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';

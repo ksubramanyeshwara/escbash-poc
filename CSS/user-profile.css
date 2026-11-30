@@ -360,8 +360,23 @@
     .cert-date { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
 
     /* Activity Calendar */
-    .activity-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
-    @media (max-width: 780px) { .activity-body { grid-template-columns: 1fr; } }
+    .activity-body { display: flex; flex-direction: column; gap: 18px; }
+    .act-period-nav { display: flex; align-items: center; gap: 8px; }
+
+    .year-heatmap-wrap { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+    .year-heatmap-inner { min-width: 720px; display: flex; flex-direction: column; gap: 6px; }
+    .year-months-row { display: grid; grid-template-columns: 28px repeat(53, 1fr); gap: 3px; font-size: 0.68rem; color: var(--text-muted); }
+    .year-months-row span { white-space: nowrap; }
+    .year-grid-row { display: grid; grid-template-columns: 28px repeat(53, 1fr); gap: 3px; align-items: start; }
+    .year-weekdays-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; font-size: 0.65rem; color: var(--text-muted); }
+    .year-weekdays-col span { display: flex; align-items: center; height: 12px; }
+    .year-week-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; }
+    .year-cell { width: 100%; aspect-ratio: 1; min-width: 10px; border-radius: 3px; background: var(--cal-0); }
+    .year-cell.cal-empty { background: transparent; }
+    .year-cell.lvl-1 { background: var(--cal-1); }
+    .year-cell.lvl-2 { background: var(--cal-2); }
+    .year-cell.lvl-3 { background: var(--cal-3); }
+    .year-cell.lvl-4 { background: var(--cal-4); }
 
     .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .pill-btn {
@@ -373,10 +388,7 @@
     .pill-btn.active { background: var(--emerald); border-color: var(--emerald); color: #052e16; }
     [data-theme="light"] .pill-btn.active { color: #ffffff; }
 
-    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 6px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .cal-cell { aspect-ratio: 1.15; border-radius: 6px; display: grid; place-items: center; font-size: 0.74rem; font-weight: 600; background: var(--cal-0); color: var(--cal-0-text); }
-    .cal-empty { background: transparent; }
+    .year-cell.cal-empty { background: transparent; }
     .lvl-1 { background: var(--cal-1); color: var(--cal-1-text); }
     .lvl-2 { background: var(--cal-2); color: var(--cal-2-text); }
     .lvl-3 { background: var(--cal-3); color: var(--cal-3-text); }
@@ -384,7 +396,11 @@
 
     .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font-size: 0.7rem; color: var(--text-muted); }
     .legend-sq { width: 10px; height: 10px; border-radius: 2px; }
-    .act-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .act-stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) { .act-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
     .act-num { font-size: 1.35rem; font-weight: 700; }
     .act-lbl { font-size: 0.76rem; color: var(--text-muted); }
 

@@ -416,11 +416,11 @@
           paint();
           view(cur == id ? R[Math.min(i, R.length - 1)] : cur);
         }
-        var S1 = {
-          t: "The shell",
-          isShellIntro: true,
-        };
         var SD = [
+            {
+              t: "The shell",
+              isShellIntro: true,
+            },
             {
               t: "Your first commands",
               p: [
@@ -695,7 +695,7 @@
           );
         }
         function rs(d) {
-          if (d === S1 || d.t === "The shell" || d.isShellIntro) {
+          if (d.t === "The shell" || d.isShellIntro) {
             return renderShellLesson();
           }
           var h = '<h1 class="lesson-h1">' + d.t + "</h1>";
@@ -1408,7 +1408,7 @@
           QD = QSETS.f,
           qz = QST.f;
         function qzBind(n) {
-          var k = SD[n - 2] && SD[n - 2].quiz;
+          var k = SD[n - 1] && SD[n - 1].quiz;
           if (k && QSETS[k]) {
             QK = k;
             QD = QSETS[k];
@@ -1428,7 +1428,7 @@
           e.textContent = d + "/" + t;
         }
         function qzOn() {
-          return !!$("qz") && !!SD[step - 2] && !!SD[step - 2].quiz;
+          return !!$("qz") && !!SD[step - 1] && !!SD[step - 1].quiz;
         }
         function qzMeta() {
           var q = $("qz");
@@ -1600,7 +1600,7 @@
           }
           if (a == "cont") {
             cfStop();
-            if (step < 10) go(step + 1);
+            if (step < KT.length) go(step + 1);
           }
         });
         function lcHide() {
@@ -1625,7 +1625,7 @@
           qPrev = "";
         function go(n) {
           step = n;
-          var isQ = !!(SD[n - 2] && SD[n - 2].quiz);
+          var isQ = !!(SD[n - 1] && SD[n - 1].quiz);
           qzBind(n);
           if (isQ) {
             if (!qAuto && want != "vl") {
@@ -1658,28 +1658,22 @@
           $("sn").textContent = n;
           $("styp").textContent = KT[n - 1].toUpperCase();
           $("stepl").setAttribute("data-type", KT[n - 1].toLowerCase());
-          var fl = n > 1 || vm == "vs" || vm == "vl";
-          $("s1").style.display = fl ? "none" : "block";
           var x = $("sx");
-          x.style.display = fl ? "block" : "none";
-          if (fl) {
-            x.innerHTML = rs(n == 1 ? S1 : SD[n - 2]);
-            qzRender();
-            x.scrollTop = 0;
-            x.style.animation = "none";
-            void x.offsetWidth;
-            x.style.animation = "";
-          } else if ($("s1")) {
-            $("s1").scrollTop = 0;
-          }
-          ckUpdate(n > 1 ? SD[n - 2] : null);
+          x.style.display = "block";
+          x.innerHTML = rs(SD[n - 1]);
+          qzRender();
+          x.scrollTop = 0;
+          x.style.animation = "none";
+          void x.offsetWidth;
+          x.style.animation = "";
+          ckUpdate(SD[n - 1]);
           var bp = $("bp"),
             bn = $("bn"),
             off = n == 1,
-            end = n == 10;
+            end = n == KT.length;
           bp.style.opacity = 1;
           bp.classList.toggle("dis", off);
-          if (!SD[n - 2] || !SD[n - 2].ck) {
+          if (!SD[n - 1] || !SD[n - 1].ck) {
             bp.style.background = "var(--lamp)";
             bp.style.boxShadow =
               "inset 0 0 0 1px color-mix(in srgb,var(--lamp) 78%,var(--ink))";
@@ -1817,7 +1811,7 @@
         };
 
         $("tnx").onclick = function () {
-          if (this.classList.contains("sb2") && step < 10) go(step + 1);
+          if (this.classList.contains("sb2") && step < KT.length) go(step + 1);
         };
         $("bw").onclick = function () {
           if (lab.on) s.classList.toggle("u");
@@ -1879,7 +1873,7 @@
           } catch (e) {}
         };
         $("bn").onclick = function () {
-          if (step < 10) go(step + 1);
+          if (step < KT.length) go(step + 1);
         };
         cir.forEach(function (e, i) {
           e.onclick = function () {
@@ -4024,13 +4018,6 @@
           body.classList.add("mterm");
           body.classList.toggle("msplit", !!split);
           syncTermTitle();
-          if (!silent) {
-            var back = $("mtback");
-            if (back && back.focus)
-              setTimeout(function () {
-                back.focus({ preventScroll: true });
-              }, 30);
-          }
         }
         function closeTerminal(silent) {
           if (
@@ -4048,11 +4035,6 @@
           }
           syncLayout();
         }
-        var mtBack = $("mtback");
-        if (mtBack)
-          mtBack.addEventListener("click", function () {
-            closeTerminal();
-          });
         if (mtnew)
           mtnew.addEventListener("click", function (e) {
             e.stopPropagation();
@@ -5253,6 +5235,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     injectReplayButton();
 
+    var isDemo = false;
+    try {
+      isDemo = new URLSearchParams(window.location.search).get("demo") === "1";
+    } catch (e) {}
+    if (isDemo) return;
+
     var forceTour = false;
     try {
       forceTour = new URLSearchParams(window.location.search).get("tour") === "1";
@@ -5266,5 +5254,228 @@
     if (forceTour || !done) {
       setTimeout(startTour, 600);
     }
+  });
+})();
+
+/* ===================== Module 01 Animated Overview Video Controller (45s + Audio) ===================== */
+(function () {
+  var DURATION = 45;
+  var SCENES = [
+    {
+      start: 0,
+      caption:
+        "Welcome to Module 01: read short lessons on the left and run real commands on a live Ubuntu machine on the right.",
+    },
+    {
+      start: 9,
+      caption:
+        "First, decode the bash prompt, run safe commands like whoami and uname, use flags, and master shortcuts.",
+    },
+    {
+      start: 19,
+      caption:
+        "Next, navigate folders with pwd, ls, and cd, inspect files with cat, and save output using > and >>.",
+    },
+    {
+      start: 30,
+      caption:
+        "Two hands-on tasks and two quick quizzes verify your real terminal work as you go.",
+    },
+    {
+      start: 37,
+      caption:
+        "By the end, you’ll navigate Linux, organize folders, and save command output — ready for Module 02.",
+    },
+  ];
+
+  var state = {
+    root: null,
+    audio: null,
+    t: 0,
+    playing: false,
+    rafId: 0,
+    lastTs: 0,
+  };
+
+  function sceneForTime(t) {
+    for (var i = SCENES.length - 1; i >= 0; i--) {
+      if (t >= SCENES[i].start) return i;
+    }
+    return 0;
+  }
+
+  function setLit(root, sel, on) {
+    var el = root.querySelector(sel);
+    if (el) el.classList.toggle("lit", !!on);
+  }
+
+  function render() {
+    var root = state.root;
+    if (!root) return;
+    var t = state.t;
+    var sIdx = sceneForTime(t);
+    var stage = root.querySelector(".miv-stage");
+    if (stage) {
+      stage.setAttribute("data-scene", String(sIdx));
+      stage.setAttribute(
+        "data-state",
+        state.playing ? "playing" : t >= DURATION ? "ended" : t > 0 ? "paused" : "idle"
+      );
+    }
+
+    var scenes = root.querySelectorAll("[data-miv-scene]");
+    scenes.forEach(function (el, idx) {
+      el.classList.toggle("active", idx === sIdx);
+    });
+
+    var cap = root.querySelector("[data-miv-caption]");
+    if (cap) cap.textContent = SCENES[sIdx].caption;
+
+    var posterLabel = root.querySelector("[data-miv-poster-label]");
+    if (posterLabel) {
+      posterLabel.textContent =
+        t >= DURATION
+          ? "Replay Overview · 0:45"
+          : t > 0 && !state.playing
+          ? "Resume Overview · 0:45"
+          : "Watch Overview · 0:45";
+    }
+
+    // Sub-step animations synced to 45s timeline
+    setLit(root, ".miv-pa-chip.c1", t >= 9.6);
+    setLit(root, ".miv-pa-chip.c2", t >= 10.8);
+    setLit(root, ".miv-pa-chip.c3", t >= 12.0);
+    setLit(root, ".miv-pa-chip.c4", t >= 13.2);
+    setLit(root, ".miv-term-line.t1", t >= 14.4);
+    setLit(root, ".miv-term-line.t2", t >= 16.0);
+    setLit(root, ".miv-term-line.t3", t >= 17.5);
+
+    setLit(root, ".miv-tree-item.ti1", t >= 20.0);
+    setLit(root, ".miv-tree-item.ti2", t >= 22.2);
+    setLit(root, ".miv-tree-item.ti3", t >= 24.5);
+    setLit(root, ".miv-tree-item.ti4", t >= 27.0);
+
+    setLit(root, ".miv-check-row.r1", t >= 30.8);
+    setLit(root, ".miv-check-row.r2", t >= 32.8);
+    setLit(root, ".miv-check-row.r3", t >= 34.8);
+
+    setLit(root, ".miv-out-card.o1", t >= 37.8);
+    setLit(root, ".miv-out-card.o2", t >= 39.4);
+    setLit(root, ".miv-out-card.o3", t >= 41.0);
+    setLit(root, ".miv-out-card.o4", t >= 42.6);
+  }
+
+  function tick(ts) {
+    if (!state.playing) return;
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = (ts - state.lastTs) / 1000;
+    state.lastTs = ts;
+
+    if (state.audio && !state.audio.paused && !isNaN(state.audio.currentTime)) {
+      state.t = Math.min(DURATION, state.audio.currentTime);
+    } else {
+      state.t = Math.min(DURATION, state.t + dt);
+    }
+
+    render();
+    if (state.t >= DURATION) {
+      state.playing = false;
+      state.lastTs = 0;
+      if (state.audio && !state.audio.paused) state.audio.pause();
+      render();
+      return;
+    }
+    state.rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (state.t >= DURATION) {
+      state.t = 0;
+      if (state.audio) state.audio.currentTime = 0;
+    }
+    if (state.playing) return;
+    state.playing = true;
+    state.lastTs = 0;
+    if (state.audio) {
+      try {
+        if (Math.abs((state.audio.currentTime || 0) - state.t) > 0.25) {
+          state.audio.currentTime = state.t;
+        }
+        var p = state.audio.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } catch (e) {}
+    }
+    render();
+    state.rafId = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    state.playing = false;
+    state.lastTs = 0;
+    if (state.rafId) cancelAnimationFrame(state.rafId);
+    state.rafId = 0;
+    if (state.audio && !state.audio.paused) {
+      try {
+        state.audio.pause();
+      } catch (e) {}
+    }
+    render();
+  }
+
+  function bind(root) {
+    if (!root || root.dataset.mivBound === "1") return;
+    root.dataset.mivBound = "1";
+
+    var audio = root.querySelector("[data-miv-audio]");
+    if (audio) {
+      state.audio = audio;
+      audio.addEventListener("ended", function () {
+        state.t = DURATION;
+        state.playing = false;
+        render();
+      });
+    }
+
+    var posterPlay = root.querySelector("[data-miv-poster-play]");
+    if (posterPlay) {
+      posterPlay.addEventListener("click", function (e) {
+        e.stopPropagation();
+        play();
+      });
+    }
+
+    var stage = root.querySelector(".miv-stage");
+    if (stage) {
+      stage.addEventListener("click", function () {
+        if (state.playing) pause();
+      });
+    }
+
+    root.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.code === "Space") {
+        if (e.target && e.target.tagName === "BUTTON") return;
+        e.preventDefault();
+        if (state.playing) pause();
+        else play();
+      }
+    });
+  }
+
+  window.mountModuleIntroPlayer = function (container) {
+    if (!container) return;
+    var root = container.querySelector("[data-miv-root]");
+    if (!root) return;
+    state.root = root;
+    bind(root);
+    render();
+  };
+
+  window.pauseModuleIntroPlayer = function () {
+    if (state.playing) pause();
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var s1 = document.getElementById("s1");
+    if (s1) window.mountModuleIntroPlayer(s1);
   });
 })();

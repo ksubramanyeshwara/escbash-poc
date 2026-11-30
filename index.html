@@ -347,26 +347,25 @@
       <div style="position: relative;">
         
         <section id="top" class="fade-up visible landing-sec landing-hero">
-          <span class="anim-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 500 13px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute); position: static;"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--lamp);"></span>everything you need, right in
-            your browser.</span>
+          <span class="anim-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 500 13px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute); position: static;"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--lamp);"></span>Everything you need, inside a real VM, right in your browser.</span>
           <h1 class="anim-title" style="margin: 28px auto 0px; max-width: 1136px; font-size: clamp(28px, 6vw, 84px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; text-wrap: balance; color: var(--ink);">
             <span class="hero-line-1" style="display: block;"><span style="color: var(--lamp);">Playground</span> for
               Engineering</span><span style="display: block; font-size: 0.6em; font-weight: 700; margin-top: 0.2em; color: var(--ink);">from Knowing to
               <span style="color: var(--lamp);">Doing</span></span>
           </h1>
           <p class="anim-sub" style="margin: 26px auto 0px; max-width: 680px; font-size: clamp(15.5px, 2.2vw, 19px); line-height: 1.6; color: var(--mute); text-wrap: pretty;">
-            A hands-on platform to learn, experiment, and build practical skills<br class="d-br"> in DevOps, Cloud, SRE, and AI.
+            Learn by building, breaking, debugging, and fixing inside live environments<br class="d-br"> for DevOps, Cloud, SRE, and AI.
           </p>
           <div class="anim-cta" style="margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
             <a href="#start" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0px 26px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 16px;">Learn
               your first skill<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"></path>
               </svg></a>
-            <a href="#lab-window" id="heroWatchRunBtn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0px 26px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 16px;">Watch
-              a real run</a>
+            <a href="#paths" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0px 26px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 16px;">Explore
+              path</a>
           </div>
           <p class="anim-cta" style="margin: 18px auto 0px; font: 500 13.5px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute); letter-spacing: 0.01em;">
-            <span style="color: var(--lamp); font-weight: 600;">Start Free.</span> Two modules in every course is free.
+            Boots in seconds · No local setup · <span style="color: var(--lamp); font-weight: 600;">Start Free.</span>
           </p>
         </section>
 
@@ -375,23 +374,7 @@
           <div class="anim-hero-card" style="border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; box-shadow: 0 36px 90px -20px var(--term-shadow),var(--lift);">
             
             <div id="labScreenContainer" style="position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--term); overflow: hidden;">
-              
-              <div class="lab-clip is-active" data-hero-clip="0">
-                <video id="labVideoDark" class="lab-screen-vid vid-dark" src="Assets/lab1-demo-dark.mp4?v=5" preload="auto" muted="" playsinline="" disablepictureinpicture=""></video>
-                <video id="labVideoLight" class="lab-screen-vid vid-light" src="Assets/lab1-demo-light.mp4?v=5" preload="auto" muted="" playsinline="" disablepictureinpicture=""></video>
-              </div>
-
-              
-              <div class="lab-clip" data-hero-clip="1">
-                <video id="labTaskVideoDark" class="lab-screen-vid vid-dark" src="Assets/lab1_walkthrough_dark.mp4?v=2" preload="metadata" muted="" playsinline="" disablepictureinpicture=""></video>
-                <video id="labTaskVideoLight" class="lab-screen-vid vid-light" src="Assets/lab1_walkthrough_light.mp4?v=2" preload="metadata" muted="" playsinline="" disablepictureinpicture=""></video>
-              </div>
-
-              
-              <div class="lab-clip" data-hero-clip="2">
-                <video id="labQuizVideoDark" class="lab-screen-vid vid-dark" src="Assets/lab1-quiz-dark.mp4?v=1" preload="metadata" muted="" playsinline="" disablepictureinpicture=""></video>
-                <video id="labQuizVideoLight" class="lab-screen-vid vid-light" src="Assets/lab1-quiz-light.mp4?v=1" preload="metadata" muted="" playsinline="" disablepictureinpicture=""></video>
-              </div>
+              <iframe id="labDemoFrame" src="lab.html?demo=1" title="Interactive Linux playground preview" tabindex="-1" aria-hidden="true" style="position: absolute; top: 0; left: 0; z-index: 2; width: 1280px; height: 800px; transform-origin: top left; border: 0; display: block; pointer-events: none;"></iframe>
 
               
               <div id="heroSplash" class="hero-splash show" aria-hidden="true">
@@ -598,24 +581,30 @@
               <h3 style="margin: 0px; font-size: 26px; letter-spacing: -0.02em; color: var(--ink);">AI Engineer</h3>
               <p style="margin: 0px; font-size: 15px; line-height: 1.65; color: var(--mute);">Work with real LLM APIs from a live
                 machine: raw HTTP, official SDKs, model comparison, and key hygiene.</p>
-              <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 8px;"><span style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink);">395</span><span style="font: 500 13px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">topics · 13 skills · ≈329 h</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: auto; padding-top: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">395</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Topics</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">13</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Skills</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">329 h</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Approx.</span></div>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--ink);">
-                <span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">AI
-                  Fundamentals</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">RAG</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Forward
-                  Deployed Engineer</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">+10</span>
+                <span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">AI
+                  Fundamentals</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">RAG</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Forward
+                  Deployed Engineer</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">+10</span>
               </div>
             </div>
             <div class="pcard fade-up delay-2" style="border: 1px solid var(--line); border-radius: 16px; background: var(--card-grad); padding: 32px; display: flex; flex-direction: column; gap: 18px; color: var(--ink);">
               <h3 style="margin: 0px; font-size: 26px; letter-spacing: -0.02em; color: var(--ink);">Cloud Engineer</h3>
               <p style="margin: 0px; font-size: 15px; line-height: 1.65; color: var(--mute);">Practice against a real, constrained
                 AWS account: launch, inspect, and tear down actual infrastructure.</p>
-              <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 8px;"><span style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink);">26</span><span style="font: 500 13px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">topics · 3 skills · ≈20 h</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: auto; padding-top: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">26</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Topics</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">3</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Skills</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">20 h</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Approx.</span></div>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--ink);">
-                <span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">AWS
-                  Fundamentals</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line); color: var(--mute);">Azure
-                  · soon</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line); color: var(--mute);">GCP
+                <span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">AWS
+                  Fundamentals</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line); color: var(--mute);">Azure
+                  · soon</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line); color: var(--mute);">GCP
                   · soon</span>
               </div>
             </div>
@@ -623,22 +612,28 @@
               <h3 style="margin: 0px; font-size: 26px; letter-spacing: -0.02em; color: var(--ink);">Learn DevOps</h3>
               <p style="margin: 0px; font-size: 15px; line-height: 1.65; color: var(--mute);">The fundamentals every DevOps
                 engineer stands on: version control, containers, and scripting, on real machines.</p>
-              <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 8px;"><span style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink);">323</span><span style="font: 500 13px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">topics · 13 skills · ≈235 h</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: auto; padding-top: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">323</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Topics</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">13</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Skills</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">235 h</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Approx.</span></div>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--ink);">
-                <span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Linux</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Networking</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Shell
-                  Scripting</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Git</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">+9</span>
+                <span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Linux</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Networking</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Shell
+                  Scripting</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Git</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">+9</span>
               </div>
             </div>
             <div class="pcard fade-up delay-4" style="border: 1px solid var(--line); border-radius: 16px; background: var(--card-grad); padding: 32px; display: flex; flex-direction: column; gap: 18px; color: var(--ink);">
               <h3 style="margin: 0px; font-size: 26px; letter-spacing: -0.02em; color: var(--ink);">SRE Engineer</h3>
               <p style="margin: 0px; font-size: 15px; line-height: 1.65; color: var(--mute);">Build reliable systems: monitoring,
                 SLOs, incident response and on-call practice on real machines.</p>
-              <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 8px;"><span style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink);">180</span><span style="font: 500 13px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">topics · 9 skills · ≈120 h</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: auto; padding-top: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">180</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Topics</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">9</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Skills</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">120 h</span><span style="font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--mute);">Approx.</span></div>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; font: 500 12px &quot;IBM Plex Mono&quot;, monospace; color: var(--ink);">
-                <span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Observability
-                  Fundamentals</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Kubernetes</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">Linux</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line);">+6</span>
+                <span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Observability
+                  Fundamentals</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Kubernetes</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">Linux</span><span style="padding: 5px 10px; border-radius: 6px; background: var(--pill-bg); border: 1px solid var(--line);">+6</span>
               </div>
             </div>
           </div>
@@ -1214,7 +1209,7 @@
             <div class="cta-split">
               <div class="cta-copy">
                 <h2>Your playground<br>is waiting.</h2>
-                <p><strong style="font-weight: 700; color: var(--ink);">Real machines, endless possibilities.</strong> Your next skill is one step away.</p>
+                <p><strong style="font-weight: 700; color: var(--ink);">Real virtual machines, endless possibilities.</strong> Your next skill is one step away.</p>
                 <div class="cta-actions">
                   <a href="#top" class="cta-btn-primary">Enter the Playground</a>
                   <a href="#paths" class="cta-btn-secondary">Explore Courses</a>

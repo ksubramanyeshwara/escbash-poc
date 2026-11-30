@@ -1026,6 +1026,7 @@ function toast(msg) {
       const accBtn = document.createElement("button");
       accBtn.type = "button";
       accBtn.className = "mob-acc-btn";
+      if (item.id) accBtn.setAttribute("data-nav-id", item.id);
       accBtn.setAttribute("aria-expanded", "false");
       accBtn.innerHTML =
         '<span></span><svg class="mob-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
