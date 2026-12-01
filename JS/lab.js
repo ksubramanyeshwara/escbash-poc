@@ -4683,25 +4683,7 @@
     return document.getElementById(id);
   }
 
-  function closeMobileDrawer() {
-    var x = $("mdrawerx");
-    if (document.body.classList.contains("mopen") && x) {
-      x.click();
-    }
-  }
-
-  function openMobileDrawer() {
-    var m = $("mmenu");
-    if (!document.body.classList.contains("mopen") && m) {
-      m.click();
-    }
-  }
-
   function openLessonSidebar() {
-    if (isMobile()) {
-      openMobileDrawer();
-      return;
-    }
     var st = $("stage");
     var vb = $("vb");
     var hb = $("hb");
@@ -4712,10 +4694,6 @@
   }
 
   function closeLessonSidebar() {
-    if (isMobile()) {
-      closeMobileDrawer();
-      return;
-    }
     var st = $("stage");
     var hb = $("hb");
     if (st && !st.classList.contains("c") && hb) {
@@ -4725,12 +4703,6 @@
 
   function openEscbeeSidebar() {
     var st = $("stage");
-    if (isMobile()) {
-      if (!document.body.classList.contains("mchat") && $("mchatb")) {
-        $("mchatb").click();
-      }
-      return;
-    }
     if (st && !st.classList.contains("b") && $("ai")) {
       $("ai").click();
     }
@@ -4739,10 +4711,6 @@
   function closeEscbeeSidebar() {
     var st = $("stage");
     var ax = $("ax");
-    if (isMobile()) {
-      if (document.body.classList.contains("mchat") && ax) ax.click();
-      return;
-    }
     if (st && st.classList.contains("b") && ax) {
       ax.click();
     }
@@ -4761,22 +4729,6 @@
     var th = $("th");
     if (st && st.classList.contains("n") && th) {
       th.click();
-    }
-  }
-
-  function openTabMenu() {
-    var m = $("mtmenu");
-    var btn = $("mtnew");
-    if (m && btn && !m.classList.contains("on")) {
-      btn.click();
-    }
-  }
-
-  function closeTabMenu() {
-    var m = $("mtmenu");
-    var btn = $("mtnew");
-    if (m && btn && m.classList.contains("on")) {
-      btn.click();
     }
   }
 
@@ -4801,47 +4753,39 @@
       title: "Welcome to the escbash Lab",
       body: "Read lessons on one side and practice on a real Linux machine on the other. Let's take a quick 11-step tour.",
       desktop: null,
-      mobile: null,
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
       }
     },
     {
       title: "Lesson Workspace",
       body: "The left side holds your lesson content, code blocks, tasks, and quizzes.",
       desktop: "#lbg",
-      mobile: "#lz",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
       }
     },
     {
       title: "Terminal Workspace",
       body: "The right side is your live Linux terminal where you run commands and test your work.",
       desktop: "#tm",
-      mobile: "#tm",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
       }
     },
     {
       title: "Lesson Sidebar",
       body: "Jump between steps in this module, track your progress, or use the back arrow to return to the course overview anytime.",
       desktop: "#sb",
-      mobile: "#mdrawer",
       before: function () {
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
         openLessonSidebar();
       }
     },
@@ -4849,11 +4793,9 @@
       title: "Layout Switcher & Theme",
       body: "Switch between Lesson only, Terminal only, Side-by-side, or Terminal below, and toggle between dark and light themes.",
       desktop: "#sfb",
-      mobile: "#mdrawer .mlay",
       before: function () {
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
         openLessonSidebar();
       }
     },
@@ -4861,11 +4803,9 @@
       title: "Ask escbee AI",
       body: "Stuck on a command or concept? Click escbee anytime to open the AI assistant and get contextual help.",
       desktop: "#ap",
-      mobile: "#ap",
       before: function () {
         closeLessonSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
         openEscbeeSidebar();
       }
     },
@@ -4873,39 +4813,30 @@
       title: "Terminal Panel",
       body: "Toggle the terminal sidebar or expand it into view when you want more room to run commands.",
       desktop: "#tm",
-      mobile: "#mtb",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
       }
     },
     {
       title: "Terminals, Notes & Editor",
       body: "Open the terminal sidebar to switch between multiple Terminals, the code Editor (VS Code), Data client, Notes, and Lab URL browser.",
       desktop: "#nw",
-      mobile: "#mtmenu",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
-        if (isMobile()) {
-          openTabMenu();
-        } else {
-          openTerminalSidebar();
-        }
+        openTerminalSidebar();
       }
     },
     {
       title: "Start Lab",
       body: "Click Start Lab to boot your dedicated Linux machine and begin the session timer.",
       desktop: "#tm",
-      mobile: "#mstop",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
         ensureLabStarted();
       }
     },
@@ -4913,12 +4844,10 @@
       title: "Explain Lesson & Stop Lab",
       body: "Use Explain this lesson for an audio walkthrough in multiple languages and speeds, and Stop Lab when you're done for the day.",
       desktop: "#lhb, #lab",
-      mobile: "#mexp, #mstop",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
         ensureLabStarted();
       }
     },
@@ -4926,18 +4855,16 @@
       title: "Previous & Next",
       body: "Move forward or backward between lessons, tasks, and quizzes using Previous and Next. You can replay this tour anytime from the Tour button.",
       desktop: "#lfb",
-      mobile: "#mfoot",
       before: function () {
         closeLessonSidebar();
         closeEscbeeSidebar();
         closeTerminalSidebar();
-        closeTabMenu();
       }
     }
   ];
 
   function getTargetRect(step) {
-    var sel = isMobile() ? step.mobile : step.desktop;
+    var sel = step.desktop;
     if (!sel) return null;
     var els = document.querySelectorAll(sel);
     var firstEl = null;
@@ -5084,8 +5011,6 @@
         localStorage.setItem(STORAGE_KEY, "1");
       } catch (e) {}
     }
-    closeMobileDrawer();
-    closeTabMenu();
     if (initialState) {
       if (initialState.lessonOpen) openLessonSidebar();
       else closeLessonSidebar();
@@ -5140,11 +5065,15 @@
 
   function onResize() {
     if (!active) return;
+    if (isMobile()) {
+      endTour(false);
+      return;
+    }
     positionElements(STEPS[currentStep]);
   }
 
   function startTour() {
-    if (active) return;
+    if (active || isMobile()) return;
     active = true;
     currentStep = 0;
 
@@ -5239,7 +5168,7 @@
     try {
       isDemo = new URLSearchParams(window.location.search).get("demo") === "1";
     } catch (e) {}
-    if (isDemo) return;
+    if (isDemo || isMobile()) return;
 
     var forceTour = false;
     try {

@@ -946,7 +946,7 @@ function toast(msg) {
   window.addEventListener("resize", syncHeaderHeight);
 
   if (!headerInner || !navLinks || !topActions) return;
-  if (document.getElementById("mobileMenuBtn")) return;
+  if (document.getElementById("mobileMenuBtn") || document.getElementById("learnMenuBtn")) return;
 
   const burger = document.createElement("button");
   burger.type = "button";

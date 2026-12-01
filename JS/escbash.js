@@ -192,6 +192,7 @@
   };
 
   EscbashApp.prototype.initCourseMenuListeners = function () {
+    if (!document.getElementById('courseMenuBtn') && !document.getElementById('roadmapMenuBtn')) return;
     var self = this;
     var menus = [
       { key: 'courseOpen', btnId: 'courseMenuBtn', dropId: 'courseMenuDropdown', kind: 'course' },
@@ -970,7 +971,7 @@
       }
       window.addEventListener("resize", syncHeaderHeight);
 
-      if (!headerInner || !navLinks || !topActions || document.getElementById("mobileMenuBtn")) return;
+      if (!headerInner || !navLinks || !topActions || document.getElementById("mobileMenuBtn") || document.getElementById("learnMenuBtn")) return;
 
       const burger = document.createElement("button");
       burger.type = "button";

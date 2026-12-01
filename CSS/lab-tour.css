@@ -143,6 +143,15 @@
   border-color: var(--lamp, #22c55e);
 }
 
+@media (max-width: 1023px) {
+  .ltour-backdrop-pane,
+  .ltour-spotlight,
+  .ltour-card,
+  .ltour-trigger {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ltour-backdrop-pane,
   .ltour-spotlight,
