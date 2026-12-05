@@ -351,8 +351,8 @@
     this._journeyHoverPaused = false;
     setTimeout(function () {
       var deckEl = document.getElementById('journeyDeck');
-      var observeTarget = deckEl || document.getElementById('journeyTerminal') || document.getElementById('journey');
-      if (!observeTarget) return;
+      if (!deckEl) return;
+      var observeTarget = deckEl;
 
       if (deckEl) {
         deckEl.addEventListener('mouseenter', function () {
