@@ -7,6 +7,18 @@
   } catch (e) {}
   if (!isDemo) return;
 
+  function lockDemoInputs() {
+    document.querySelectorAll('input, textarea').forEach(function (el) {
+      el.readOnly = true;
+      el.setAttribute('inputmode', 'none');
+      el.tabIndex = -1;
+    });
+  }
+  lockDemoInputs();
+  if (window.MutationObserver) {
+    new MutationObserver(lockDemoInputs).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   // Keep demo audio completely silent
   var origPlay = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
@@ -75,11 +87,6 @@
   async function typeCmd(cmd, id) {
     var inp = document.querySelector('#tw .t-inp') || document.querySelector('.t-inp');
     if (!inp) return;
-    try {
-      inp.focus({ preventScroll: true });
-    } catch (e) {
-      inp.focus();
-    }
     inp.value = '';
     for (var i = 0; i < cmd.length; i++) {
       inp.value += cmd.charAt(i);

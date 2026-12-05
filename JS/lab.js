@@ -3139,9 +3139,11 @@
             sess.scrollEl.scrollTop = sess.scrollEl.scrollHeight;
           };
 
+          var isDemoMode = /(?:^|[?&])demo=1(?:&|$)/.test(window.location.search);
+
           sess.scrollEl.addEventListener("click", function () {
             var sel = window.getSelection && window.getSelection().toString();
-            if (!sel) inp.focus({ preventScroll: true });
+            if (!sel && !isDemoMode) inp.focus({ preventScroll: true });
           });
 
           inp.addEventListener("keydown", function (e) {
@@ -3288,15 +3290,19 @@
           delete termSessions[id];
         };
         window.focusActiveTerm = function () {
+          var isDemoMode = /(?:^|[?&])demo=1(?:&|$)/.test(window.location.search);
           var tsObj = termSessions[cur];
-          if (tsObj && lab.on && TY[cur] === "term")
-            tsObj.inp.focus({ preventScroll: true });
+          if (tsObj && lab.on && TY[cur] === "term" && !isDemoMode)
+            if (!/(?:^|[?&])demo=1(?:&|$)/.test(window.location.search)) {
+              tsObj.inp.focus({ preventScroll: true });
+            }
             if (document.body.classList.contains("msplit")) {
               var tzEl = document.getElementById("tz");
               if (tzEl) tzEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }
         };
         window.syncLabShell = function (on) {
+          var isDemoMode = /(?:^|[?&])demo=1(?:&|$)/.test(window.location.search);
           if (!on) {
             nodes = makeInitialFS();
             Object.keys(termSessions).forEach(function (k) {
@@ -3306,11 +3312,14 @@
             var tsObj = termSessions[cur];
             if (
               tsObj &&
+              !isDemoMode &&
               !window.matchMedia("(max-width:1023px)").matches &&
               TY[cur] === "term"
             ) {
               setTimeout(function () {
-                tsObj.inp.focus({ preventScroll: true });
+                if (!/(?:^|[?&])demo=1(?:&|$)/.test(window.location.search)) {
+              tsObj.inp.focus({ preventScroll: true });
+            }
             if (document.body.classList.contains("msplit")) {
               var tzEl = document.getElementById("tz");
               if (tzEl) tzEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3370,7 +3379,9 @@
                 new KeyboardEvent("keydown", { key: "Enter", bubbles: true })
               );
             });
-            tsObj.inp.focus({ preventScroll: true });
+            if (!/(?:^|[?&])demo=1(?:&|$)/.test(window.location.search)) {
+              tsObj.inp.focus({ preventScroll: true });
+            }
             if (document.body.classList.contains("msplit")) {
               var tzEl = document.getElementById("tz");
               if (tzEl) tzEl.scrollIntoView({ behavior: "smooth", block: "start" });
